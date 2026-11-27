@@ -1,8 +1,5 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=3a099036-918b-4f89-8270-c37aad20996b
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نازور | Nazor - ملابس رجالي بتصميم أنيق</title>
 <meta name="description" content="نازور: ملابس رجالي بتصميم أنيق. اطلب مباشرة على ماسنجر أو انستجرام.">
@@ -77,7 +74,7 @@ footer{text-align:center;padding:40px 6vw;color:#6d675a;border-top:1px solid #1d
 .tag{position:absolute;top:10px;inset-inline-start:10px;background:#c0392b;color:#fff;padding:2px 12px;font-weight:800;font-size:13px;border-radius:2px}
 .tag.out{background:#444}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:34px;border:1px dashed #3a2f14}
-#owner{display:none}
+
 .ow{background:var(--card);border:1px solid var(--gold);padding:26px;margin-top:20px}
 .ow ol{padding-inline-start:22px;color:var(--mute)}.ow li{margin:6px 0}
 @media(max-width:720px){nav ul{display:none}}
@@ -144,12 +141,7 @@ footer{text-align:center;padding:40px 6vw;color:#6d675a;border-top:1px solid #1d
 <a class="btn line" href="https://www.facebook.com/profile.php?id=61596681553588" target="_blank" rel="noopener">Facebook</a>
 <a class="btn line" href="https://www.tiktok.com/@nazor.eg" target="_blank" rel="noopener">TikTok</a>
 </div></section>
-<section id="owner"><h2>منطقة صاحب المحل</h2>
-<div class="ow"><p>الصفحة دي للإدارة بس. العملاء مش بيشوفوها.</p><ol>
-<li>لإضافة منتج: افتح <a style="color:var(--gold2)" href="https://docs.google.com/forms/d/e/1FAIpQLSf1W1t91PXPz1BliQ0vtvdrUDOGnNoVXjlhb-39FAQZei8Nxg/viewform" target="_blank">فورم إضافة منتج</a> من الموبايل، املا البيانات وارفع الصورة، وابعت.</li>
-<li>المنتج بيظهر في الموقع بعد دقيقة تقريباً.</li>
-<li>للتعديل أو الحذف أو تغيير الكمية: افتح <a style="color:var(--gold2)" href="https://docs.google.com/spreadsheets/d/1Okp7IZ0OO3MJDOMfyvAXI8_71V840hGrlk4UKRwVDW0/edit" target="_blank">شيت المنتجات</a> (من تطبيق جداول بيانات Google)، عدّل الخانة أو امسح الصف.</li>
-<li>عشان المنتج يبقى عرض: اختار "عرض وخصم" في خانة القسم، واكتب السعر القديم.</li></ol></div></section>
+
 <footer>© NAZOR · نازور</footer>
 <a class="float" href="https://m.me/1488441877687045" target="_blank" rel="noopener">اطلب الآن</a>
 <script>
@@ -161,6 +153,4 @@ var im=o.img?'style="background-image:url('+esc(o.img)+')"':'';
 return '<div class="p">'+(out?'<span class="tag out">نفدت</span>':(off?'<span class="tag">عرض</span>':''))+'<div class="im" '+im+'></div><div class="bd"><h3>'+esc(g(o,'اسم'))+'</h3><div class="pr">'+esc(g(o,'السعر بالجنيه'))+' جنيه'+(old?'<s>'+esc(old)+'</s>':'')+'</div>'+(g(o,'المقاسات')?'<div class="sz">المقاسات: '+esc(g(o,'المقاسات'))+'</div>':'')+(g(o,'وصف')?'<div class="sz">'+esc(g(o,'وصف'))+'</div>':'')+(out?'':'<a class="bt" target="_blank" rel="noopener" href="https://m.me/1488441877687045">اطلب على ماسنجر</a>')+'</div></div>'}
 fetch(API).then(function(r){return r.json()}).then(function(a){var av=[],of=[];a.forEach(function(o){if(!g(o,'اسم'))return;(g(o,'القسم').indexOf('عرض')===0?of:av).push(card(o))});
 if(av.length)document.getElementById('g-av').innerHTML=av.join('');if(of.length)document.getElementById('g-of').innerHTML=of.join('')}).catch(function(){});
-if(location.hash==='#owner'){document.getElementById('owner').style.display='block'}
-window.addEventListener('hashchange',function(){if(location.hash==='#owner'){document.getElementById('owner').style.display='block';document.getElementById('owner').scrollIntoView()}});
 </script></body></html>
