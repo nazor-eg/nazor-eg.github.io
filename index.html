@@ -32,6 +32,7 @@ h2{font-size:clamp(26px,4vw,38px);font-weight:800;text-align:center;margin-botto
 h2::after{content:"";display:block;width:60px;height:2px;background:var(--gold);margin:14px auto 0}
 .sub{text-align:center;color:var(--mute);margin:16px auto 46px;max-width:560px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.cblk{margin:0 0 46px}.cblk h3{font-size:26px;color:var(--gold2);margin-bottom:2px}.cblk .cd{color:var(--mute);font-size:15px;margin-bottom:16px}
 .col{background:var(--card);border:1px solid #251f10;padding:44px 24px;text-align:center;transition:.3s;position:relative;overflow:hidden}
 .col:hover{border-color:var(--gold);transform:translateY(-6px)}
 .col .ic{font-family:'Cormorant Garamond',serif;font-size:54px;color:var(--gold);line-height:1;margin-bottom:12px}
@@ -110,12 +111,11 @@ footer{text-align:center;padding:40px 6vw;color:#6d675a;border-top:1px solid #1d
 <section id="collections">
 <h2>التشكيلات</h2>
 <p class="sub">قطع رجالي مختارة بعناية. التشكيلة بتتحدّث باستمرار، ابعتلنا على ماسنجر ونبعتلك الموديلات المتاحة دلوقتي.</p>
-<div class="grid">
-<a class="col" href="https://m.me/1488441877687045" target="_blank"><div class="ic">T</div><h3>تيشيرتات</h3><p>خامات مريحة وقصّات عصرية</p></a>
-<a class="col" href="https://m.me/1488441877687045" target="_blank"><div class="ic">S</div><h3>قمصان</h3><p>للطلّة الرسمية والكاجوال</p></a>
-<a class="col" href="https://m.me/1488441877687045" target="_blank"><div class="ic">P</div><h3>بناطيل</h3><p>تفصيل مظبوط وشكل شيك</p></a>
-<a class="col" href="https://m.me/1488441877687045" target="_blank"><div class="ic">H</div><h3>هوديز وجاكيتات</h3><p>ستايل دافي لأيام الشتا</p></a>
-</div></section>
+<div class="cblk"><h3>تيشيرتات</h3><p class="cd">خامات مريحة وقصّات عصرية</p><div class="pgrid" id="g-t0"><div class="empty">مفيش قطع هنا دلوقتي. ابعتلنا على ماسنجر ونبعتلك الموديلات المتاحة.</div></div></div>
+<div class="cblk"><h3>قمصان</h3><p class="cd">للطلّة الرسمية والكاجوال</p><div class="pgrid" id="g-t1"><div class="empty">مفيش قطع هنا دلوقتي. ابعتلنا على ماسنجر ونبعتلك الموديلات المتاحة.</div></div></div>
+<div class="cblk"><h3>بناطيل</h3><p class="cd">تفصيل مظبوط وشكل شيك</p><div class="pgrid" id="g-t2"><div class="empty">مفيش قطع هنا دلوقتي. ابعتلنا على ماسنجر ونبعتلك الموديلات المتاحة.</div></div></div>
+<div class="cblk"><h3>هوديز وجاكيتات</h3><p class="cd">ستايل دافي لأيام الشتا</p><div class="pgrid" id="g-t3"><div class="empty">مفيش قطع هنا دلوقتي. ابعتلنا على ماسنجر ونبعتلك الموديلات المتاحة.</div></div></div>
+</section>
 
 <section id="how">
 <h2>إزاي تطلب</h2>
@@ -160,8 +160,9 @@ var im=o.img?'<img loading="lazy" decoding="async" alt="" src="'+esc(o.img)+'" o
 return '<div class="p">'+(out?'<span class="tag out">نفدت</span>':(off?'<span class="tag">عرض</span>':''))+'<div class="im">'+im+'</div><div class="bd"><h3>'+esc(g(o,'اسم'))+'</h3><div class="pr">'+esc(g(o,'السعر بالجنيه'))+' جنيه'+(old?'<s>'+esc(old)+'</s>':'')+'</div>'+(g(o,'المقاسات')?'<div class="sz">المقاسات: '+esc(g(o,'المقاسات'))+'</div>':'')+(g(o,'وصف')?'<div class="sz">'+esc(g(o,'وصف'))+'</div>':'')+(out?'':(((g(o,'المقاسات'))?'<select class="szsel" aria-label="المقاس">'+String(g(o,'المقاسات')).split(/[,،\/\s]+/).filter(Boolean).map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select>':'')+'<a class="bt" target="_blank" rel="noopener" href="'+mk(g(o,'اسم'),g(o,'السعر بالجنيه'),String(g(o,'المقاسات')||'').split(/[,،\/\s]+/).filter(Boolean)[0],++RN)+'" data-r="p'+RN+'" data-n="'+esc(g(o,'اسم'))+'" data-p="'+esc(g(o,'السعر بالجنيه'))+'">اطلب على ماسنجر</a>'))+'</div></div>'}
 var EM1='بنجهّز القطع الجديدة... تابعنا وكلمنا على ماسنجر.',EM2='مفيش عروض دلوقتي. تابعنا على انستجرام عشان توصلك أول بأول.';
 var RN=0;function mk(n,pr,sz,i){return 'https://m.me/1488441877687045?ref=p'+i+'&text='+encodeURIComponent('أهلاً نازور، عايز أطلب: '+n+' - السعر: '+pr+' جنيه'+(sz?' - المقاس: '+sz:''))}
-function render(a){RN=0;var av=[],of=[];a.forEach(function(o){if(!g(o,'اسم'))return;(g(o,'القسم').indexOf('عرض')===0?of:av).push(card(o))});
-document.getElementById('g-av').innerHTML=av.length?av.join(''):'<div class="empty">'+EM1+'</div>';document.getElementById('g-of').innerHTML=of.length?of.join(''):'<div class="empty">'+EM2+'</div>'}
+var TY=["تيشيرتات", "قمصان", "بناطيل", "هوديز وجاكيتات"];
+function render(a){RN=0;var av=[],of=[],ty=TY.map(function(){return[]});a.forEach(function(o){if(!g(o,'اسم'))return;var h=card(o);(g(o,'القسم').indexOf('عرض')===0?of:av).push(h);var t=TY.indexOf(String(g(o,'نوع')).trim());if(t>-1)ty[t].push(h)});
+document.getElementById('g-av').innerHTML=av.length?av.join(''):'<div class="empty">'+EM1+'</div>';document.getElementById('g-of').innerHTML=of.length?of.join(''):'<div class="empty">'+EM2+'</div>';ty.forEach(function(l,i){if(l.length)document.getElementById('g-t'+i).innerHTML=l.join('')})}
 var cached=false;try{var c=localStorage.getItem('nzf');if(c){render(JSON.parse(c));cached=true}}catch(e){}
 fetch(API).then(function(r){return r.json()}).then(function(a){try{localStorage.setItem('nzf',JSON.stringify(a))}catch(e){}render(a)}).catch(function(){if(!cached)render([])});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.bt[data-n]');if(!a)return;
