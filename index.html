@@ -56,6 +56,9 @@ h2::after{content:"";display:block;width:60px;height:2px;background:var(--gold);
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;background:#141416;border:1px solid #3a2f14;color:var(--mute);padding:9px 16px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .chip.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111;border-color:transparent}
+.sortbar{display:flex;align-items:center;gap:8px;margin:-8px 0 16px;color:var(--mute);font-size:13.5px}
+.sortbar select{background:#141416;color:var(--text);border:1px solid #3a2f14;padding:7px 10px;font-family:inherit;font-size:14px;border-radius:3px;cursor:pointer}
+h2 .n{font-size:.55em;color:var(--mute);font-weight:600}
 .p{background:var(--card);border:1px solid #251f10;overflow:hidden;transition:.3s;display:flex;flex-direction:column;position:relative}
 .p:hover{border-color:var(--gold);box-shadow:0 14px 40px rgba(201,162,75,.15)}
 .p .im{aspect-ratio:4/5;background:#1b1b1e;overflow:hidden}
@@ -149,7 +152,9 @@ section{padding:52px 4vw}
 .szc{min-width:34px;height:30px;font-size:12.5px}
 .toast{bottom:76px}
 }
-</style></head><body>
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"نازور | Nazor","alternateName":"NAZOR","url":"https://nazor-eg.github.io/","description":"ملابس رجالي بتصميم أنيق وخامات مريحة، مع الدفع عند الاستلام.","currenciesAccepted":"EGP","paymentAccepted":"الدفع عند الاستلام","areaServed":"EG","sameAs":["https://www.instagram.com/nazor.eg/","https://www.facebook.com/profile.php?id=61596681553588","https://www.tiktok.com/@nazor.eg"]}</script>
+</head><body>
 
 <nav><a class="brand" href="#top"><img src="data:image/webp;base64,UklGRkAFAABXRUJQVlA4WAoAAAAgAAAAXwAAXwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggUgMAAHARAJ0BKmAAYAA+bTSVSCQioiEmVJmogA2JYwB5mZgfeBJU/XgAbZPzAdA//AekB6LvqZ+gB0oX95mAdv35JjgVwFdAccWXozqfVXAYI2tjQeVJRSMmuPb6UQz61ku9Omp3qPKNP9vfNgMqi1zbMUvBesVVaUXafIntywqYg1/vwbvHQLlJrN7Ob2FgQB0+Z1LszAAA/vsrwHWjix9hpra/2Zat+5u/6bgJ/+oPpyTJK5wMPx7RKBVCkM6Sz///fSyz0GmMD5nE/AVTb6hwsa6LlYT9aGWyv2+isDD8YTrf8XO3DRy6BD3yOj59mh5w65qSHTqzaUF5ymgbs9Fq0UevUOW6hgcd5GkEJ8m7g5ltJtWPetm5Mbt4jCaw3/VVyKVDDKVGn2F/z/P9b03qyxlDtrfETQSNXX/1bi9yXPc9gj+NeTYNgHh1d9+YVi7kHXvATY3OA5UruUzuuuWZqlBvAc9kuiXijtr6PO29IvrKHE9J5Om2OKDgSe7xIR2VwtsN08LMFk8L5ec9jZgU0/H/GyoYt0FEYzVp9nWCZXaH+2Ba36wztAjCFT7Dad/wGazjV/McAWOJMtMbzNmR4qzho6foC13ObiSaJtYC/qQpNzJ+JvrQ/3sHPJZ68bl+JXT802L4MQtUnR9zj1yB/8h8zmt6P8PkpZq97JE7n0s/911e4d77mx1zpwDQGFdkldu84CJ3+rEC69aSzF+UXF4MNwLWvR7Z/DVLpH8y/mrRXolrNNm8CoS3U5S3OZZOK2h3r8d9POUBNu0m2LmdnYXJvqaHzNTO1gy5j6PFpYsNr/w1LaKusTYbS2IyF8OWjIy+6/0/ZTsT8tLD76ZVWfEX526/gQLRmPu4qTRijZ1+v3lJY3A34EJKSygD4+ve1Tn5/tZ7CRX/h6ZktR6JZ5unNrXsOjLxemO9xP8i6AeiUWD3p5PrwnurrOd9kn8VK7lfVcY39GF22yjCgqD6gePS9YCuV+G8O9mfG33KSvZA0RBTQw7bbuoDdkfXd7YKKjg1UufTnC/BWPTDwKLycBHkiTAXYduvAUreOEiXIoth5R9YMEAJ3Op2UGkN16Hxtr8aMOArp7ukz3Mjr2p+ghOiGY64nu4kVTX0D5m5ClwAAAA=" alt="Nazor" width="36" height="36">NAZOR</a>
 <ul><li><a href="#collections">التشكيلات</a></li><li><a href="#offers">العروض</a></li><li><a href="#products">المتوفر</a></li><li><a href="#how">إزاي تطلب</a></li><li><a href="#contact">تواصل</a></li></ul></nav>
@@ -188,9 +193,10 @@ section{padding:52px 4vw}
 <div class="pgrid" id="g-of"><div class="empty">مفيش عروض دلوقتي. تابعنا على انستجرام عشان توصلك العروض أول بأول.</div></div></section>
 
 <section id="products">
-<h2>القطع المتوفرة</h2>
+<h2>القطع المتوفرة <small class="n" id="avcount"></small></h2>
 <p class="sub">كل المتاح دلوقتي في مكان واحد. فلتر بالقسم، اختار مقاسك، وضيف للسلة.</p>
 <div class="chips" id="fchips"></div>
+<div class="sortbar"><label for="sortby">ترتيب:</label><select id="sortby"><option value="new">الأحدث</option><option value="cheap">الأرخص أولاً</option><option value="high">الأغلى أولاً</option></select></div>
 <div class="pgrid" id="g-av"><div class="p sk"><div class="im"></div><div class="l"></div><div class="l" style="width:50%"></div></div><div class="p sk"><div class="im"></div><div class="l"></div><div class="l" style="width:50%"></div></div></div></section>
 
 <section id="how">
@@ -279,17 +285,21 @@ function lab(b,gd){var o=b.getAttribute('data-o')==='1';gd.hidden=!o;b.textConte
 function col(){['g-t0','g-t1','g-t2','g-t3'].forEach(function(id){var gd=document.getElementById(id);if(!gd)return;var n=gd.querySelectorAll('.p').length;var b=gd.previousElementSibling;var has=!!(b&&b.classList&&b.classList.contains('tg'));if(!n){if(has)b.remove();gd.hidden=false;return}
 if(!has){b=document.createElement('button');b.className='tg';b.type='button';b.setAttribute('data-o','0');gd.parentNode.insertBefore(b,gd);b.addEventListener('click',function(){b.setAttribute('data-o',b.getAttribute('data-o')==='1'?'0':'1');lab(b,gd)})}lab(b,gd)})}
 
-var AV=[],OF=[],NW=[],FILT='*',NEWSET={};
+var AV=[],OF=[],NW=[],FILT='*',SORT='new',NEWSET={};
 function buildNew(a){var l=a.filter(function(o){return g(o,'اسم')}).map(function(o){return {n:String(g(o,'اسم')).trim(),t:Date.parse(String(g(o,'طابع زمني')))||0}}).sort(function(x,y){return y.t-x.t});
 var s={},cut=Date.now()-10*864e5,c=0;l.forEach(function(x){if(x.t>=cut&&c<8){s[x.n]=1;c++}});if(!c)l.slice(0,2).forEach(function(x){s[x.n]=1});return s}
 function drawAv(){var el=document.getElementById('g-av');if(!el)return;
 var l=AV.filter(function(o){return FILT==='*'||String(g(o,'نوع')).trim()===FILT});
+if(SORT==='cheap')l=l.slice().sort(function(a,b){return num(g(a,'السعر بالجنيه'))-num(g(b,'السعر بالجنيه'))});
+if(SORT==='high')l=l.slice().sort(function(a,b){return num(g(b,'السعر بالجنيه'))-num(g(a,'السعر بالجنيه'))});
+var c=document.getElementById('avcount');if(c)c.textContent='('+l.length+')';
 el.innerHTML=l.length?l.map(function(o){return card(o)}).join(''):'<div class="empty">مفيش قطع في القسم ده دلوقتي. اختار «الكل» أو كلمنا على ماسنجر.</div>'}
 function drawChips(){var el=document.getElementById('fchips');if(!el)return;
 var have=TY.filter(function(t){return AV.some(function(o){return String(g(o,'نوع')).trim()===t})});
 if(!have.length){el.innerHTML='';return}
 el.innerHTML=['*'].concat(have).map(function(t){return '<button type="button" class="chip'+(FILT===t?' on':'')+'" data-f="'+esc(t)+'">'+(t==='*'?'الكل':esc(t))+'</button>'}).join('')}
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.chip');if(!c)return;FILT=c.getAttribute('data-f');drawChips();drawAv()});
+var sb=document.getElementById('sortby');if(sb)sb.addEventListener('change',function(){SORT=this.value;drawAv()});
 
 function render(a){if(!Array.isArray(a))return;
 AV=[];OF=[];NW=[];var ty=TY.map(function(){return[]});
@@ -324,7 +334,7 @@ var P=document.getElementById('pnl'),OV=document.getElementById('cart');
 function closeCart(){OV.hidden=true}
 function view(){if(!CART.length){P.innerHTML='<h3>السلة</h3><p style="color:var(--mute)">السلة فاضية. اختار قطعة من الموقع وضيفها.</p><div class="subbar"><button class="go" id="shop" type="button">تصفح القطع</button></div><button class="x" id="cl">قفل</button>';return}
 var n=CART.reduce(function(a,x){return a+x.q},0);
-P.innerHTML='<div class="ph"><h3>السلة <span class="cnt">'+n+' قطعة</span></h3><button type="button" class="cx" id="cl" aria-label="قفل">×</button></div>'+CART.map(function(x,i){var lt=(parseFloat(x.p)||0)*x.q;return '<div class="ci">'+(x.i?'<div class="th"><img loading="lazy" decoding="async" alt="" src="'+esc(imsrc(x.i,240))+'"></div>':'')+'<div class="t">'+esc(x.n)+'<small>'+(x.s?'المقاس: '+esc(x.s)+' · ':'')+esc(x.p)+' جنيه'+(x.q>1?' · <b>'+lt+' جنيه</b>':'')+'</small></div><div class="q"><button type="button" data-d="-1" data-i="'+i+'">−</button><span>'+x.q+'</span><button type="button" data-d="1" data-i="'+i+'">+</button><button type="button" data-d="x" data-i="'+i+'">×</button></div></div>'}).join('')
+P.innerHTML='<div class="ph"><h3>السلة <span class="cnt">'+n+' قطعة</span></h3><button type="button" class="cx" id="cl" aria-label="قفل">×</button></div>'+CART.map(function(x,i){var lt=(parseFloat(x.p)||0)*x.q;return '<div class="ci">'+(x.i?'<div class="th"><img loading="lazy" decoding="async" alt="" src="'+esc(imsrc(x.i,160))+'"></div>':'')+'<div class="t">'+esc(x.n)+'<small>'+(x.s?'المقاس: '+esc(x.s)+' · ':'')+esc(x.p)+' جنيه'+(x.q>1?' · <b>'+lt+' جنيه</b>':'')+'</small></div><div class="q"><button type="button" data-d="-1" data-i="'+i+'">−</button><span>'+x.q+'</span><button type="button" data-d="1" data-i="'+i+'">+</button><button type="button" data-d="x" data-i="'+i+'">×</button></div></div>'}).join('')
 +'<div class="tot"><span>إجمالي المنتجات</span><span>'+tot()+' جنيه</span></div><button type="button" class="clr" id="clr">امسح السلة</button><p style="color:var(--gold2);font-size:13px;margin:4px 0 0">+ مصاريف الشحن هتتضاف على سعر المنتجات، وبنأكدها معاك في التليفون.</p><p style="color:var(--mute);font-size:13px">الدفع عند الاستلام.</p>'
 +'<form id="of" novalidate><label>الاسم<input name="name" autocomplete="name" maxlength="80" value="'+esc(U.name||'')+'"></label><label>رقم التليفون<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="01XXXXXXXXX" value="'+esc(U.phone||'')+'"></label><label>المحافظة<select name="gov"><option value="">اختار المحافظة</option>'+GOV.map(function(g){return '<option'+(U.gov===g?' selected':'')+'>'+g+'</option>'}).join('')+'</select></label><label>العنوان بالتفصيل<textarea name="addr" rows="2" maxlength="300">'+esc(U.addr||'')+'</textarea></label><label>ملاحظات (اختياري)<input name="note" maxlength="300"></label><input name="hp" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off"><div class="er" id="er"></div><div class="subbar"><button class="go" type="submit">تأكيد الطلب · الدفع عند الاستلام</button></div></form><button class="x" id="cl2">كمّل تسوق</button>'}
 function openCart(){view();OV.hidden=false;P.scrollTop=0}
