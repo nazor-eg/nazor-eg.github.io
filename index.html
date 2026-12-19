@@ -117,7 +117,7 @@ footer{text-align:center;padding:40px 6vw;color:#6d675a;border-top:1px solid #1d
 .ci .t small{display:block;color:var(--mute)}
 .ci .t small b{color:var(--gold2);font-weight:700}
 .ci .q{display:flex;align-items:center;gap:8px}
-.ci button{background:#111;color:var(--gold2);border:1px solid #3a2f14;width:34px;height:34px;font-size:17px;cursor:pointer;font-family:inherit;border-radius:3px}
+.ci button{background:#111;color:var(--gold2);border:1px solid #3a2f14;width:38px;height:38px;font-size:17px;cursor:pointer;font-family:inherit;border-radius:3px}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:14px 0 4px}
 .pnl label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
 .pnl input,.pnl select,.pnl textarea{width:100%;margin-top:4px;padding:11px;background:#0c0c0e;color:var(--text);border:1px solid #3a2f14;font-family:inherit;font-size:16px;border-radius:3px}
@@ -128,6 +128,19 @@ footer{text-align:center;padding:40px 6vw;color:#6d675a;border-top:1px solid #1d
 .pnl .er{color:#e57373;margin-top:10px;font-size:14px}
 .pnl .ok{text-align:center;padding:18px 0}
 .pnl .ok b{color:var(--gold2);font-size:20px}
+.qv{position:relative;padding-top:6px}
+.qim{background:#1b1b1e;border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.qim img{width:100%;height:auto;display:block}
+.qv h3{font-size:19px;color:var(--text);line-height:1.6}
+.qv .pr{color:var(--gold2);font-weight:800;font-size:24px;display:flex;align-items:baseline;gap:8px;margin:4px 0 10px}
+.qv .pr small{font-size:13px;font-weight:600}
+.qv .pr s{color:var(--mute);font-weight:400;font-size:14px}
+.qdesc{color:var(--mute);font-size:14.5px;margin:10px 0 16px;line-height:1.9}
+.qv .szchips{margin:6px 0 4px}
+.qv .clchips{margin:6px 0}
+.qv .go{display:block;width:100%;padding:15px;border:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;border-radius:2px;margin-top:6px}
+.btn:focus-visible,.chip:focus-visible,.szc:focus-visible,.p .bt:focus-visible,.pnl .go:focus-visible,.cx:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--gold2);color:#111;padding:10px 18px;font-weight:700;border-radius:999px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center;font-size:14.5px}
 .toast button{background:#111;color:var(--gold2);border:0;font-family:inherit;font-weight:800;padding:4px 10px;border-radius:999px;cursor:pointer;font-size:13px}
 .bbar{position:fixed;bottom:0;inset-inline:0;z-index:30;display:none;background:rgba(12,12,14,.97);border-top:1px solid #2a2418;padding:4px 2px calc(4px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
@@ -242,10 +255,11 @@ section{padding:52px 4vw}
 <a href="#top"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>الرئيسية</a>
 <a href="#collections"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>التشكيلات</a>
 <a href="#products"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 13h-13z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>المتوفر</a>
-<button type="button" id="cartbtn2"><svg viewBox="0 0 24 24"><path d="M4 5h2l2.5 11h10L21 8H7"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg><span class="bdg" id="cc2">0</span>السلة</button>
+<button type="button" id="cartbtn2"><svg viewBox="0 0 24 24"><path d="M4 5h2l2.5 11h10L21 8H7"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg><span class="bdg" id="cc2" aria-live="polite">0</span>السلة</button>
 </div>
 
 <div class="ov" id="cart" hidden><div class="pnl" id="pnl"></div></div>
+<div class="ov" id="qv" hidden><div class="pnl" id="qpnl"></div></div>
 
 <noscript><p style="position:fixed;bottom:0;inset-inline:0;background:#c9a24b;color:#111;padding:10px;text-align:center;z-index:99;font-size:14px">عشان تشوف المنتجات وتطلب، افتح الموقع بجافاسكريبت، أو كلمنا على ماسنجر.</p></noscript>
 
@@ -266,8 +280,8 @@ var p=num(g(o,'السعر بالجنيه')),od=num(g(o,'السعر القديم'
 var off=(od>p&&p>0)?Math.round((od-p)/od*100):0;
 var im=imtag(o,feat);
 var sz=lst(o,'المقاسات'),cl=lst(o,'الألوان');
-var h='<div class="p" data-t="'+esc(String(g(o,'نوع')).trim())+'">'+(NEWSET[String(g(o,'اسم')).trim()]?'<span class="tag nw">جديد</span>':'')+(out?'<span class="tag out">نفدت</span>':(off?'<span class="tag">خصم '+off+'%</span>':''))+'<div class="im">'+im+'</div><div class="bd">';
-h+='<h3>'+esc(g(o,'اسم'))+'</h3>';
+var h='<div class="p" data-t="'+esc(String(g(o,'نوع')).trim())+'">'+(NEWSET[String(g(o,'اسم')).trim()]?'<span class="tag nw">جديد</span>':'')+(out?'<span class="tag out">نفدت</span>':(off?'<span class="tag">خصم '+off+'%</span>':''))+'<div class="im" data-q="'+esc(g(o,'اسم'))+'">'+im+'</div><div class="bd">';
+h+='<h3 data-q="'+esc(g(o,'اسم'))+'">'+esc(g(o,'اسم'))+'</h3>';
 h+='<div class="pr">'+esc(String(g(o,'السعر بالجنيه')))+' <small>جنيه</small>'+(off?'<s>'+esc(String(g(o,'السعر القديم')))+'</s>':'')+'</div>';
 if(sz.length)h+='<div class="szchips" role="group" aria-label="المقاس"><span class="szl">المقاس:</span>'+sz.map(function(s,i){return '<button type="button" class="szc'+(i===0?' on':'')+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join('')+'</div>';
 if(cl.length)h+='<div class="clchips"><span class="cll">الألوان:</span>'+cl.map(function(c){return '<span class="cc">'+esc(c)+'</span>'}).join('')+'</div>';
@@ -285,7 +299,24 @@ function lab(b,gd){var o=b.getAttribute('data-o')==='1';gd.hidden=!o;b.textConte
 function col(){['g-t0','g-t1','g-t2','g-t3'].forEach(function(id){var gd=document.getElementById(id);if(!gd)return;var n=gd.querySelectorAll('.p').length;var b=gd.previousElementSibling;var has=!!(b&&b.classList&&b.classList.contains('tg'));if(!n){if(has)b.remove();gd.hidden=false;return}
 if(!has){b=document.createElement('button');b.className='tg';b.type='button';b.setAttribute('data-o','0');gd.parentNode.insertBefore(b,gd);b.addEventListener('click',function(){b.setAttribute('data-o',b.getAttribute('data-o')==='1'?'0':'1');lab(b,gd)})}lab(b,gd)})}
 
-var AV=[],OF=[],NW=[],FILT='*',SORT='new',NEWSET={};
+var AV=[],OF=[],NW=[],FILT='*',SORT='new',NEWSET={},BY={};
+function qv(name){var o=BY[name];if(!o)return;
+var sz=lst(o,'المقاسات'),cl=lst(o,'الألوان'),p=num(g(o,'السعر بالجنيه')),od=num(g(o,'السعر القديم')),off=(od>p&&p>0)?Math.round((od-p)/od*100):0;
+var q=String(g(o,'الكمية')).trim(),out=(q!==''&&num(q)===0);
+var h='<div class="qv"><div class="ph"><h3 style="font-size:20px;margin:0">تفاصيل القطعة</h3><button type="button" class="cx" id="qvc" aria-label="قفل">×</button></div>';
+h+='<div class="qim">'+imtag(o,true)+'</div>';
+h+='<h3>'+esc(g(o,'اسم'))+'</h3>';
+h+='<div class="pr">'+esc(String(g(o,'السعر بالجنيه')))+' <small>جنيه</small>'+(off?'<s>'+esc(String(g(o,'السعر القديم')))+'</s>':'')+'</div>';
+if(sz.length)h+='<div class="szchips" role="group" aria-label="المقاس"><span class="szl">المقاس:</span>'+sz.map(function(s,i){return '<button type="button" class="szc'+(i===0?' on':'')+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join('')+'</div>';
+if(cl.length)h+='<div class="clchips"><span class="cll">الألوان:</span>'+cl.map(function(c){return '<span class="cc">'+esc(c)+'</span>'}).join('')+'</div>';
+if(g(o,'وصف'))h+='<p class="qdesc">'+esc(g(o,'وصف'))+'</p>';
+h+=(out?'<p style="color:#e57373;font-weight:700">القطعة دي خلصت دلوقتي. كلمنا على ماسنجر نقولك امتى ترجع.</p>':'<button type="button" class="go add" data-n="'+esc(g(o,'اسم'))+'" data-p="'+esc(String(p))+'" data-i="'+esc(String(o.img||''))+'">أضف للسلة</button>');
+h+='</div>';
+document.getElementById('qpnl').innerHTML=h;document.getElementById('qv').hidden=false;document.getElementById('qpnl').scrollTop=0}
+var QV=document.getElementById('qv');
+QV.addEventListener('click',function(e){if(e.target===QV||e.target.id==='qvc'){QV.hidden=true;return}});
+document.addEventListener('click',function(e){var q=e.target.closest&&e.target.closest('[data-q]');if(!q)return;if(e.target.closest('button'))return;e.preventDefault();qv(q.getAttribute('data-q'))});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){QV.hidden=true;OV.hidden=true}});
 function buildNew(a){var l=a.filter(function(o){return g(o,'اسم')}).map(function(o){return {n:String(g(o,'اسم')).trim(),t:Date.parse(String(g(o,'طابع زمني')))||0}}).sort(function(x,y){return y.t-x.t});
 var s={},cut=Date.now()-10*864e5,c=0;l.forEach(function(x){if(x.t>=cut&&c<8){s[x.n]=1;c++}});if(!c)l.slice(0,2).forEach(function(x){s[x.n]=1});return s}
 function drawAv(){var el=document.getElementById('g-av');if(!el)return;
@@ -303,8 +334,8 @@ var sb=document.getElementById('sortby');if(sb)sb.addEventListener('change',func
 
 function render(a){if(!Array.isArray(a))return;
 AV=[];OF=[];NW=[];var ty=TY.map(function(){return[]});
-NEWSET=buildNew(a);
-a.forEach(function(o){if(!g(o,'اسم'))return;var q0=String(g(o,'الكمية')).trim();
+NEWSET=buildNew(a);BY={};
+a.forEach(function(o){if(!g(o,'اسم'))return;BY[String(g(o,'اسم')).trim()]=o;var q0=String(g(o,'الكمية')).trim();
 if(!(q0!==''&&num(q0)===0))NW.unshift(o);
 (String(g(o,'القسم')).indexOf('عرض')===0?OF:AV).push(o);
 var t=TY.indexOf(String(g(o,'نوع')).trim());if(t>-1)ty[t].push(o)});
@@ -362,7 +393,7 @@ document.addEventListener('click',function(e){
 var s=e.target.closest&&e.target.closest('.szc');
 if(s){var w=s.parentNode;Array.prototype.forEach.call(w.querySelectorAll('.szc'),function(b){b.classList.remove('on')});s.classList.add('on');return}
 var a=e.target.closest&&e.target.closest('button.add');if(!a)return;
-var cd=a.closest('.p'),sc=cd?cd.querySelector('.szc.on'):null,sz=sc?sc.getAttribute('data-s'):'',n=a.getAttribute('data-n'),p=a.getAttribute('data-p'),im=a.getAttribute('data-i')||'';
+var cd=a.closest('.p')||a.closest('.qv'),sc=cd?cd.querySelector('.szc.on'):null,sz=sc?sc.getAttribute('data-s'):'',n=a.getAttribute('data-n'),p=a.getAttribute('data-p'),im=a.getAttribute('data-i')||'';
 var x=CART.filter(function(c){return c.n===n&&c.s===sz})[0];if(x)x.q=Math.min(20,x.q+1);else CART.push({n:n,s:sz,p:p,q:1,i:im});
 sv();toast('اتضافت للسلة',1);a.textContent='اتضافت ✓';setTimeout(function(){a.textContent='أضف للسلة'},1400)});
 sv();
